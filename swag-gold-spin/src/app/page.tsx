@@ -122,12 +122,12 @@ export default function GoldSpinPage() {
           borderRadius: '24px',
           overflow: 'hidden',
           marginBottom: '24px',
-          backgroundColor: 'var(--card)',
+          backgroundColor: '#1a1a2e',
         }}>
           <img
             src="/cryoveil-witch-wide.png"
             alt="Cryoveil Witch Ultimate Set banner for BGMI Gold Spin event"
-            style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover' }}
+            style={{ width: '100%', height: 'auto', display: 'block' }}
             onError={(e) => {
               const target = e.target as HTMLImageElement
               target.style.display = 'none'
