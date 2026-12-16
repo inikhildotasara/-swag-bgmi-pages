@@ -230,7 +230,7 @@ export default function EventsHubPage() {
     return e.status === filter
   })
 
-  const goldSpinPageUrl = '#'
+  const goldSpinPageUrl = 'https://bgmi-gold-spin-cryoveil.apps.grok.bot'
 
   return (
     <div style={{ minHeight: '100vh' }}>
