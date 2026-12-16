@@ -3,6 +3,7 @@
 import { useState } from 'react'
 
 type EventStatus = 'live' | 'upcoming' | 'past'
+type GameFilter = 'all' | 'bgmi'
 
 interface GameEvent {
   id: string
@@ -14,6 +15,7 @@ interface GameEvent {
   link?: string
   hasBanner?: boolean
   isFeatured?: boolean
+  game: 'bgmi'
 }
 
 const events: GameEvent[] = [
@@ -25,6 +27,7 @@ const events: GameEvent[] = [
     description: 'Get the Cryoveil Witch Ultimate Set with upgradable Groza',
     hasBanner: true,
     isFeatured: true,
+    game: 'bgmi',
   },
   {
     id: 'samay-raina',
@@ -33,6 +36,7 @@ const events: GameEvent[] = [
     startDate: '9 December 2026',
     endDate: '18 January 2027',
     description: 'Special collaboration event with Samay Raina',
+    game: 'bgmi',
   },
   {
     id: 'greatwolf-fenrir',
@@ -40,19 +44,22 @@ const events: GameEvent[] = [
     status: 'live',
     startDate: '25 November 2026',
     description: 'Spin for the Greatwolf Fenrir set and weapon skins',
+    game: 'bgmi',
   },
   {
     id: 'snow-festival',
     name: 'Snow Festival',
     status: 'upcoming',
     startDate: '17 December 2026',
-    description: 'Winter-themed event with snow maps and rewards',
+    description: 'Winter festival with snow activities in BGMI',
+    game: 'bgmi',
   },
   {
     id: 'uc-up',
     name: 'UC UP',
     status: 'upcoming',
     description: 'Bonus UC on purchases',
+    game: 'bgmi',
   },
   {
     id: 'kiaraa-showdown',
@@ -60,8 +67,9 @@ const events: GameEvent[] = [
     status: 'past',
     startDate: '8 October 2026',
     endDate: '17 November 2026',
-    description: 'Swag event that has ended',
+    description: "Swag's Diwali BGMI event, with 4.8 lakh+ players",
     link: 'https://www.swag.gg/missions/kiaraa-showdown',
+    game: 'bgmi',
   },
   {
     id: 'naruto-collab',
@@ -70,6 +78,7 @@ const events: GameEvent[] = [
     startDate: '16 July 2026',
     endDate: '14 September 2026',
     description: 'Naruto-themed collaboration event',
+    game: 'bgmi',
   },
   {
     id: 'ferrari-collab',
@@ -78,6 +87,7 @@ const events: GameEvent[] = [
     startDate: '16 July 2026',
     endDate: '7 September 2026',
     description: 'Ferrari-themed vehicle skins and rewards',
+    game: 'bgmi',
   },
 ]
 
@@ -124,6 +134,24 @@ function StatusBadge({ status }: { status: EventStatus }) {
   )
 }
 
+function GameTag({ game }: { game: string }) {
+  return (
+    <span style={{
+      display: 'inline-block',
+      padding: '4px 10px',
+      borderRadius: '6px',
+      fontSize: '11px',
+      fontWeight: 600,
+      backgroundColor: '#3a3a4a',
+      color: '#f6f6f7',
+      textTransform: 'uppercase',
+      letterSpacing: '0.5px',
+    }}>
+      {game}
+    </span>
+  )
+}
+
 function EventCard({ event, goldSpinPageUrl }: { event: GameEvent; goldSpinPageUrl: string }) {
   const dateText = event.status === 'upcoming' && !event.startDate
     ? 'Dates coming soon'
@@ -143,7 +171,7 @@ function EventCard({ event, goldSpinPageUrl }: { event: GameEvent; goldSpinPageU
       borderRadius: '24px',
       overflow: 'hidden',
     }}>
-      {event.hasBanner ? (
+      {event.hasBanner && (
         <div style={{ backgroundColor: '#1a1a2e' }}>
           <img
             src="/cryoveil-witch-wide.png"
@@ -155,27 +183,10 @@ function EventCard({ event, goldSpinPageUrl }: { event: GameEvent; goldSpinPageU
             }}
           />
         </div>
-      ) : (
-        <div style={{
-          aspectRatio: '16/9',
-          backgroundColor: 'var(--card-inner)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '20px',
-        }}>
-          <span style={{
-            fontSize: '18px',
-            fontWeight: 600,
-            color: 'var(--text-secondary)',
-            textAlign: 'center',
-          }}>
-            {event.name}
-          </span>
-        </div>
       )}
       <div style={{ padding: '20px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
+          <GameTag game={event.game} />
           <StatusBadge status={event.status} />
           <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
             {dateText}
@@ -222,15 +233,17 @@ function EventCard({ event, goldSpinPageUrl }: { event: GameEvent; goldSpinPageU
 }
 
 export default function EventsHubPage() {
-  const [filter, setFilter] = useState<'all' | EventStatus>('all')
+  const [statusFilter, setStatusFilter] = useState<'all' | EventStatus>('all')
+  const [gameFilter, setGameFilter] = useState<GameFilter>('all')
   
   const featuredEvent = events.find(e => e.isFeatured)
   const filteredEvents = events.filter(e => {
-    if (filter === 'all') return true
-    return e.status === filter
+    const matchesStatus = statusFilter === 'all' || e.status === statusFilter
+    const matchesGame = gameFilter === 'all' || e.game === gameFilter
+    return matchesStatus && matchesGame
   })
 
-  const goldSpinPageUrl = 'https://www.swag.gg/gift-cards/bgmi'
+  const goldSpinPageUrl = 'https://bgmi-gold-spin-cryoveil.apps.grok.bot/'
 
   return (
     <div style={{ minHeight: '100vh' }}>
@@ -276,9 +289,7 @@ export default function EventsHubPage() {
           }}>
             <li><a href="https://www.swag.gg" style={{ color: 'var(--text-secondary)' }}>Home</a></li>
             <li>/</li>
-            <li><a href="https://www.swag.gg/gift-cards/bgmi" style={{ color: 'var(--text-secondary)' }}>BGMI</a></li>
-            <li>/</li>
-            <li style={{ color: 'var(--text)' }}>Events</li>
+            <li style={{ color: 'var(--text)' }}>News and Events</li>
           </ol>
         </nav>
 
@@ -289,7 +300,7 @@ export default function EventsHubPage() {
           lineHeight: 1.3,
           marginBottom: '8px',
         }}>
-          BGMI Events: Live, Upcoming and Past
+          Gaming News and Events
         </h1>
 
         {/* Intro */}
@@ -297,7 +308,7 @@ export default function EventsHubPage() {
           color: 'var(--text-secondary)',
           marginBottom: '32px',
         }}>
-          Track all BGMI events and get UC from Swag to participate.
+          News and events from the games you play, all in one place.
         </p>
 
         {/* Featured Event */}
@@ -325,7 +336,8 @@ export default function EventsHubPage() {
                 />
               </div>
               <div style={{ padding: '24px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
+                  <GameTag game={featuredEvent.game} />
                   <StatusBadge status={featuredEvent.status} />
                   <span style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
                     Starts {featuredEvent.startDate}
@@ -356,7 +368,34 @@ export default function EventsHubPage() {
           </section>
         )}
 
-        {/* Filters */}
+        {/* Game Filters */}
+        <div style={{
+          display: 'flex',
+          gap: '8px',
+          marginBottom: '12px',
+          flexWrap: 'wrap',
+        }}>
+          {(['all', 'bgmi'] as const).map((g) => (
+            <button
+              key={g}
+              onClick={() => setGameFilter(g)}
+              style={{
+                padding: '10px 20px',
+                borderRadius: '999px',
+                border: 'none',
+                fontSize: '14px',
+                fontWeight: 500,
+                cursor: 'pointer',
+                backgroundColor: gameFilter === g ? 'var(--lime)' : 'var(--card)',
+                color: gameFilter === g ? 'var(--lime-text)' : 'var(--text)',
+              }}
+            >
+              {g === 'all' ? 'All games' : 'BGMI'}
+            </button>
+          ))}
+        </div>
+
+        {/* Status Filters */}
         <div style={{
           display: 'flex',
           gap: '8px',
@@ -366,7 +405,7 @@ export default function EventsHubPage() {
           {(['all', 'live', 'upcoming', 'past'] as const).map((f) => (
             <button
               key={f}
-              onClick={() => setFilter(f)}
+              onClick={() => setStatusFilter(f)}
               style={{
                 padding: '10px 20px',
                 borderRadius: '999px',
@@ -374,8 +413,8 @@ export default function EventsHubPage() {
                 fontSize: '14px',
                 fontWeight: 500,
                 cursor: 'pointer',
-                backgroundColor: filter === f ? 'var(--lime)' : 'var(--card)',
-                color: filter === f ? 'var(--lime-text)' : 'var(--text)',
+                backgroundColor: statusFilter === f ? 'var(--lime)' : 'var(--card)',
+                color: statusFilter === f ? 'var(--lime-text)' : 'var(--text)',
               }}
             >
               {f === 'all' ? 'All' : f.charAt(0).toUpperCase() + f.slice(1)}

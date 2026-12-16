@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'BGMI Events: Live, Upcoming and Past | Swag',
-  description: 'Track all BGMI events including Gold Spin, collabs, and tournaments. Buy UC from Swag, official BGMI UC partner.',
+  title: 'Gaming News and Events | Swag',
+  description: 'News and events from the games you play, all in one place. Track live, upcoming and past gaming events on Swag.',
   robots: 'noindex',
 }
 
@@ -31,13 +31,7 @@ export default function RootLayout({
                 {
                   "@type": "ListItem",
                   "position": 2,
-                  "name": "BGMI",
-                  "item": "https://www.swag.gg/gift-cards/bgmi"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": "Events"
+                  "name": "News and Events"
                 }
               ]
             })
