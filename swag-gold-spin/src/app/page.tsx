@@ -371,7 +371,7 @@ export default function GoldSpinPage() {
             See all BGMI events on Swag
           </p>
           <a
-            href="#"
+            href="https://www.swag.gg/gift-cards/bgmi"
             style={{
               display: 'inline-block',
               backgroundColor: 'var(--card-inner)',
