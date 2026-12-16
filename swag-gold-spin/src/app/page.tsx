@@ -90,9 +90,7 @@ export default function GoldSpinPage() {
           }}>
             <li><a href="https://www.swag.gg" style={{ color: 'var(--text-secondary)' }}>Home</a></li>
             <li>/</li>
-            <li><a href="https://www.swag.gg/gift-cards/bgmi" style={{ color: 'var(--text-secondary)' }}>BGMI</a></li>
-            <li>/</li>
-            <li><a href="#" style={{ color: 'var(--text-secondary)' }}>Events</a></li>
+            <li><a href="https://bgmi-events.apps.grok.bot/" style={{ color: 'var(--text-secondary)' }}>News and Events</a></li>
             <li>/</li>
             <li style={{ color: 'var(--text)' }}>Gold Spin</li>
           </ol>
@@ -360,7 +358,7 @@ export default function GoldSpinPage() {
           </div>
         </section>
 
-        {/* Events Hub Link */}
+        {/* News and Events Link */}
         <div style={{
           backgroundColor: 'var(--card)',
           borderRadius: '24px',
@@ -368,10 +366,10 @@ export default function GoldSpinPage() {
           textAlign: 'center',
         }}>
           <p style={{ marginBottom: '16px', color: 'var(--text-secondary)' }}>
-            See all BGMI events on Swag
+            See more gaming news and events on Swag
           </p>
           <a
-            href="https://www.swag.gg/gift-cards/bgmi"
+            href="https://bgmi-events.apps.grok.bot/"
             style={{
               display: 'inline-block',
               backgroundColor: 'var(--card-inner)',
@@ -383,7 +381,7 @@ export default function GoldSpinPage() {
               border: '1px solid var(--border)',
             }}
           >
-            View Events Hub
+            View News and Events
           </a>
         </div>
       </main>
