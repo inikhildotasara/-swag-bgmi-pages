@@ -230,7 +230,7 @@ export default function EventsHubPage() {
     return e.status === filter
   })
 
-  const goldSpinPageUrl = 'https://bgmi-gold-spin-cryoveil.apps.grok.bot'
+  const goldSpinPageUrl = 'https://www.swag.gg/gift-cards/bgmi'
 
   return (
     <div style={{ minHeight: '100vh' }}>
