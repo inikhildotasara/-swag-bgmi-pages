@@ -144,11 +144,11 @@ function EventCard({ event, goldSpinPageUrl }: { event: GameEvent; goldSpinPageU
       overflow: 'hidden',
     }}>
       {event.hasBanner ? (
-        <div style={{ aspectRatio: '16/9', backgroundColor: 'var(--card-inner)' }}>
+        <div style={{ backgroundColor: '#1a1a2e' }}>
           <img
             src="/cryoveil-witch-wide.png"
             alt={`${event.name} banner`}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            style={{ width: '100%', height: 'auto', display: 'block' }}
             onError={(e) => {
               const target = e.target as HTMLImageElement
               target.style.display = 'none'
@@ -309,11 +309,11 @@ export default function EventsHubPage() {
               borderRadius: '24px',
               overflow: 'hidden',
             }}>
-              <div style={{ aspectRatio: '16/9', backgroundColor: 'var(--card-inner)' }}>
+              <div style={{ backgroundColor: '#1a1a2e' }}>
                 <img
                   src="/cryoveil-witch-wide.png"
                   alt="Cryoveil Witch Gold Spin featured banner"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
                   onError={(e) => {
                     const target = e.target as HTMLImageElement
                     target.style.display = 'none'
