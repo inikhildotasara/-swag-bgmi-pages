@@ -36,9 +36,9 @@ function useEventStatus() {
 }
 
 const items = [
-  { name: 'Cryoveil Witch Set', desc: 'The full outfit and the main prize.', large: true },
+  { name: 'Cryoveil Witch Set', desc: 'The flowing blue gown and crystal ice arm. This is the main prize.', large: true },
   { name: 'Cryoveil Witch - Groza (Lv. 1)', desc: 'The matching weapon skin. It starts at Level 1 and can be upgraded.', large: true },
-  { name: 'Rimeflow Squid Glider', desc: 'A glider skin for your drop into the match.', large: true },
+  { name: 'Rimeflow Squid Glider', desc: 'A giant ice squid with long, frosty tentacles. Your character stands on its back as you glide in.', large: true },
   { name: 'Cryoveil Witch Cover', desc: 'The headpiece that goes with the set.', large: false },
   { name: 'Cryoveil Witch Backpack', desc: 'A backpack skin that completes the look.', large: false },
   { name: 'Cryoveil Witch Grenade', desc: 'A matching grenade skin.', large: false },
@@ -61,7 +61,8 @@ const faqs = [
   { q: 'When does it end?', a: 'It ends on 26 January 2027.' },
   { q: 'Cryoveil Witch Gold Spin kab aayega?', a: 'Yeh Gold Spin BGMI mein 18 December 2026 se 26 January 2027 tak hai.' },
   { q: 'What is the main reward?', a: 'The Cryoveil Witch Set, along with an upgradable Groza skin.' },
-  { q: 'How much UC does it cost?', a: 'The cost per draw is shown on the event page in BGMI.' },
+  { q: 'How much UC does it cost?', a: "BGMI's pre-order screen listed 10 draws at a regular price of 540 UC. Check the event page in BGMI for the current price." },
+  { q: 'What does the Cryoveil Witch look like?', a: 'She is an ice sorceress with silver-blue hair, an ice crown, a flowing blue gown and an arm made of glowing ice.' },
   { q: 'Does the Cryoveil Witch Set make you stronger?', a: 'No. It is cosmetic only.' },
   { q: 'Where can I find the Groza in a match?', a: 'Look for it in airdrops.' },
 ]
@@ -165,7 +166,7 @@ export default function GoldSpinPage() {
         <div style={{ borderRadius: '24px', overflow: 'hidden', marginBottom: '24px', background: '#1a1a2e' }}>
           <img
             src="/cryoveil-witch-wide.png"
-            alt="Cryoveil Witch Ultimate Set banner showing the frost-themed outfit for BGMI Gold Spin event"
+            alt="Cryoveil Witch Ultimate Set banner showing the ice sorceress with silver-blue hair and flowing blue gown for BGMI Gold Spin"
             style={{ width: '100%', height: 'auto', display: 'block' }}
           />
         </div>
@@ -210,7 +211,7 @@ export default function GoldSpinPage() {
                   ['Starts', '18 December 2026, 5:30 AM IST'],
                   ['Ends', '26 January 2027'],
                   ['Game version', 'BGMI 4.7'],
-                  ['Theme', 'Frost'],
+                  ['Theme', 'Ice sorceress'],
                   ['Main outfit', 'Cryoveil Witch Set'],
                   ['Weapon skin', 'Cryoveil Witch - Groza (Lv. 1), upgradable'],
                 ].map(([label, value], i) => (
@@ -228,10 +229,31 @@ export default function GoldSpinPage() {
         <section id="set" style={{ marginBottom: '48px' }}>
           <h2>What is the Cryoveil Witch Set?</h2>
           <div className="text-col">
-            <p style={{ marginBottom: '20px' }}>
-              Cryoveil Witch is a frost-themed Ultimate Set, and the headline prize of this Gold Spin. It is the second Ultimate Set of the BGMI 4.7 season, after Greatwolf Fenrir. The theme fits the season. BGMI 4.7 is built around winter, with the Arctic Chronicles mode and a frozen version of Erangel called Erangel Subzero.
+            <p style={{ marginBottom: '16px' }}>
+              Cryoveil Witch is an ice sorceress, and the headline prize of this Gold Spin. She has long silver-blue hair, pointed ears and a crown of ice crystals. Her deep blue gown flows out behind her, and her arm is made of glowing ice.
+            </p>
+            <p style={{ marginBottom: '16px' }}>
+              In the official PUBG Mobile reveal video, ice crystals form above her open hand, and she stands alone above a frozen lake.
+            </p>
+            <p style={{ marginBottom: '24px' }}>
+              It is the second Ultimate Set of the 4.7 season, after Greatwolf Fenrir. The theme fits: BGMI 4.7 is built around winter, with the Arctic Chronicles mode and a frozen Erangel.
             </p>
           </div>
+          
+          {/* Style notes strip */}
+          <div style={{ display: 'grid', gap: '12px', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', marginBottom: '24px' }}>
+            {[
+              ['Look', 'Ice sorceress'],
+              ['Colours', 'Silver, ice blue, deep blue'],
+              ['Signature detail', 'Crystal ice arm'],
+            ].map(([label, value], i) => (
+              <div key={i} className="card" style={{ padding: '16px', textAlign: 'center' }}>
+                <p className="text-muted" style={{ fontSize: '12px', marginBottom: '4px' }}>{label}</p>
+                <p style={{ fontWeight: 600, fontSize: '14px' }}>{value}</p>
+              </div>
+            ))}
+          </div>
+
           <div className="card" style={{ padding: '20px', borderLeft: '4px solid #c2f800' }}>
             <p style={{ fontWeight: 600, marginBottom: '8px' }}>Does the set give you any powers?</p>
             <p className="text-muted">No. The outfit and skins change how you look, not how strong you are. You are spending for style and collection value.</p>
@@ -246,10 +268,7 @@ export default function GoldSpinPage() {
               <div
                 key={i}
                 className="card"
-                style={{
-                  padding: item.large ? '24px' : '20px',
-                  gridColumn: item.large && i < 3 ? 'span 1' : undefined,
-                }}
+                style={{ padding: item.large ? '24px' : '20px' }}
               >
                 <h3 style={{ fontSize: item.large ? '18px' : '16px', fontWeight: 600, marginBottom: '8px' }}>{item.name}</h3>
                 <p className="text-muted" style={{ fontSize: '14px' }}>{item.desc}</p>
@@ -316,6 +335,15 @@ export default function GoldSpinPage() {
               </div>
             ))}
           </div>
+
+          {/* Glacier Gem info box */}
+          <div className="card" style={{ padding: '20px', marginBottom: '20px', borderLeft: '4px solid #6eb5ff' }}>
+            <p style={{ fontWeight: 600, marginBottom: '8px', color: '#6eb5ff' }}>What is a Glacier Gem?</p>
+            <p className="text-muted" style={{ fontSize: '14px' }}>
+              Glacier Gem is the redemption item for the Cryoveil Witch event. You exchange it for rewards in the event's redeem section. Before the spin, players could trade in Wolfborne Tablets from the Greatwolf Fenrir event for Glacier Gems. That pre-order trade-in ran from 11 December to 18 December 2026, 5:29 AM.
+            </p>
+          </div>
+
           <div className="card" style={{ padding: '16px', background: '#1f2022' }}>
             <p className="text-muted" style={{ fontSize: '14px' }}>
               <strong style={{ color: '#f6f6f7' }}>Note:</strong> Rewards are based on luck. More draws do not guarantee a specific item unless the rules in the game say so.
@@ -328,7 +356,7 @@ export default function GoldSpinPage() {
           <h2>How to plan your UC</h2>
           <div style={{ display: 'grid', gap: '16px', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', marginBottom: '24px' }}>
             {[
-              { title: 'Check first', text: 'The cost per draw is shown on the event page in BGMI. Look at it before you top up.' },
+              { title: 'Know the cost', text: "BGMI's pre-order screen listed 10 draws at a regular price of 540 UC. Check the event page for the current price before you top up." },
               { title: 'Set a limit', text: 'Decide how much UC you are happy to spend without getting the main set. Stop when you reach it.' },
               { title: 'Top up what you need', text: 'Buy a pack that matches your limit, not the biggest one.' },
             ].map((card, i) => (
@@ -362,10 +390,10 @@ export default function GoldSpinPage() {
               <tbody>
                 {[
                   ['Dates', '18 Dec 2026 – 26 Jan 2027', '25 Nov – 31 Dec 2026'],
-                  ['Theme', 'Frost', 'Wolf'],
+                  ['Theme', 'Ice sorceress', 'Norse wolf warrior'],
                   ['Weapon skin', 'Groza', 'S12K'],
                   ['Weapon type', 'Assault rifle', 'Shotgun'],
-                  ['Glider', 'Rimeflow Squid Glider', 'Sunmoon Twilight Glider'],
+                  ['Glider', 'Rimeflow Squid Glider (ice squid)', 'Sunmoon Twilight Glider (two wolves)'],
                   ['Pick it if', 'You like frost looks and assault rifles', 'You like fierce looks and shotguns'],
                 ].map(([label, cw, gf], i) => (
                   <tr key={i} style={{ borderBottom: i < 5 ? '1px solid #27282b' : 'none' }}>

@@ -110,7 +110,15 @@ export default function RootLayout({
                   "name": "How much UC does it cost?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "The cost per draw is shown on the event page in BGMI."
+                    "text": "BGMI's pre-order screen listed 10 draws at a regular price of 540 UC. Check the event page in BGMI for the current price."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What does the Cryoveil Witch look like?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "She is an ice sorceress with silver-blue hair, an ice crown, a flowing blue gown and an arm made of glowing ice."
                   }
                 },
                 {
