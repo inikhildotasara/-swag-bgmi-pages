@@ -46,17 +46,6 @@ function useScrolledPastBanner() {
   return scrolled
 }
 
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false)
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 1024)
-    check()
-    window.addEventListener('resize', check)
-    return () => window.removeEventListener('resize', check)
-  }, [])
-  return isMobile
-}
-
 const items = [
   { name: 'Cryoveil Witch Set', desc: 'The flowing blue gown and crystal ice arm. This is the main prize.', large: true },
   { name: 'Cryoveil Witch - Groza (Lv. 1)', desc: 'The matching weapon skin. It starts at Level 1 and can be upgraded.', large: true },
@@ -102,7 +91,6 @@ const sections = [
 export default function GoldSpinPage() {
   const { status, countdown } = useEventStatus()
   const scrolledPastBanner = useScrolledPastBanner()
-  const isMobile = useIsMobile()
   const [openFaq, setOpenFaq] = useState(0)
   const [activeSection, setActiveSection] = useState('')
 
@@ -132,22 +120,7 @@ export default function GoldSpinPage() {
 
   return (
     <>
-      <style jsx global>{`
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-        body { 
-          background: #141314; 
-          color: #f6f6f7; 
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
-          font-size: 16px; 
-          line-height: 1.6; 
-          overflow-x: hidden;
-        }
-        a { color: inherit; text-decoration: none; }
-        img { max-width: 100%; height: auto; }
-      `}</style>
-
-      <div style={{ minHeight: '100vh', overflowX: 'hidden' }}>
+      <div style={{ minHeight: '100vh' }}>
         {/* Header */}
         <header style={{ borderBottom: '1px solid #27282b', background: '#141314' }}>
           <div style={{ maxWidth: 1100, margin: '0 auto', padding: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -160,9 +133,9 @@ export default function GoldSpinPage() {
           </div>
         </header>
 
-        <main style={{ maxWidth: 1100, margin: '0 auto', padding: '24px 16px 100px' }}>
+        <main className="page">
           {/* Breadcrumb */}
-          <nav style={{ marginBottom: 16, fontSize: 14, color: '#9a9b9e' }}>
+          <nav className="breadcrumb" style={{ marginBottom: 16, fontSize: 14, color: '#9a9b9e', lineHeight: 1.8 }}>
             <a href="https://www.swag.gg">Home</a>
             <span style={{ margin: '0 8px' }}>/</span>
             <a href="https://bgmi-events.apps.grok.bot/">News and Events</a>
@@ -171,7 +144,7 @@ export default function GoldSpinPage() {
           </nav>
 
           {/* H1 */}
-          <h1 style={{ fontSize: isMobile ? 24 : 32, fontWeight: 700, lineHeight: 1.3, marginBottom: 12 }}>
+          <h1 className="h1">
             BGMI Cryoveil Witch Gold Spin: Date, Items, Groza Skin and UC Guide
           </h1>
 
@@ -201,7 +174,7 @@ export default function GoldSpinPage() {
             overflow: 'hidden', 
             marginBottom: 24,
             background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
-            padding: isMobile ? 12 : 20,
+            padding: 'clamp(10px, 2.5vw, 20px)',
           }}>
             <picture>
               <source media="(max-width: 767px)" srcSet="/cryoveil-witch-square.png" />
@@ -214,24 +187,12 @@ export default function GoldSpinPage() {
           </div>
 
           {/* Two Column Layout */}
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 300px', gap: isMobile ? 0 : 32 }}>
+          <div className="two-col">
             {/* Left Column */}
             <div>
               {/* Sticky Section Nav */}
-              <nav style={{ 
-                position: 'sticky', 
-                top: 0, 
-                background: '#141314', 
-                zIndex: 100, 
-                padding: '12px 0', 
-                marginBottom: 24, 
-                borderBottom: '1px solid #27282b',
-                marginLeft: -16,
-                marginRight: -16,
-                paddingLeft: 16,
-                paddingRight: 16,
-              }}>
-                <div style={{ display: 'flex', gap: 8, overflowX: 'auto', WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none' }}>
+              <nav className="section-nav">
+                <div className="section-nav-inner">
                   {sections.map(s => (
                     <button
                       key={s.id}
@@ -256,7 +217,7 @@ export default function GoldSpinPage() {
               </nav>
 
               {/* Intro */}
-              <p style={{ fontSize: isMobile ? 16 : 18, lineHeight: 1.7, marginBottom: 24, maxWidth: 720 }}>
+              <p style={{ fontSize: 'clamp(16px, 2.2vw, 18px)', lineHeight: 1.7, marginBottom: 24, maxWidth: 720 }}>
                 An ice witch is closing out the year in BGMI. The Cryoveil Witch Gold Spin runs from 18 December 2026 to 26 January 2027, with a frost-themed Ultimate Set and an upgradable Groza skin. Here is what is in it, how Gold Spins work and how to plan your UC.
               </p>
 
@@ -265,16 +226,16 @@ export default function GoldSpinPage() {
                 <button onClick={() => scrollTo('items')} style={{ background: '#27282b', color: '#f6f6f7', padding: '12px 24px', borderRadius: 999, fontWeight: 600, fontSize: 14, border: '1px solid #3a3b3e', cursor: 'pointer' }}>
                   See all items
                 </button>
-                {!isMobile && status !== 'ended' && (
-                  <a href="https://www.swag.gg/gift-cards/bgmi" style={{ background: '#c2f800', color: '#141314', padding: '12px 24px', borderRadius: 999, fontWeight: 600, fontSize: 14 }}>
+                {status !== 'ended' && (
+                  <a className="desktop-only" href="https://www.swag.gg/gift-cards/bgmi" style={{ background: '#c2f800', color: '#141314', padding: '12px 24px', borderRadius: 999, fontWeight: 600, fontSize: 14 }}>
                     {ctaText}
                   </a>
                 )}
               </div>
 
               {/* Mobile Quick Facts */}
-              {isMobile && (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 32 }}>
+              <div className="mobile-only" style={{ marginBottom: 32 }}>
+                <div className="grid-2 keep-2" style={{ gap: 10 }}>
                   {[
                     ['Starts', '18 Dec, 5:30 AM'],
                     ['Ends', '26 Jan 2027'],
@@ -287,11 +248,11 @@ export default function GoldSpinPage() {
                     </div>
                   ))}
                 </div>
-              )}
+              </div>
 
               {/* What is the set */}
               <section id="set" style={{ marginBottom: 48 }}>
-                <h2 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 700, marginBottom: 16 }}>What is the Cryoveil Witch Set?</h2>
+                <h2 className="h2">What is the Cryoveil Witch Set?</h2>
                 <div style={{ maxWidth: 720 }}>
                   <p style={{ marginBottom: 16 }}>
                     Cryoveil Witch is an ice sorceress, and the headline prize of this Gold Spin. She has long silver-blue hair, pointed ears and a crown of ice crystals. Her deep blue gown flows out behind her, and her arm is made of glowing ice.
@@ -305,7 +266,7 @@ export default function GoldSpinPage() {
                 </div>
                 
                 {/* Style notes */}
-                <div style={{ display: 'grid', gap: 10, gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', marginBottom: 20 }}>
+                <div className="grid-3" style={{ gap: 10, marginBottom: 20 }}>
                   {[
                     ['Look', 'Ice sorceress'],
                     ['Colours', 'Silver, ice blue, deep blue'],
@@ -326,10 +287,10 @@ export default function GoldSpinPage() {
 
               {/* Items */}
               <section id="items" style={{ marginBottom: 48 }}>
-                <h2 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 700, marginBottom: 16 }}>Every item in the Cryoveil Witch Gold Spin</h2>
+                <h2 className="h2">Every item in the Cryoveil Witch Gold Spin</h2>
                 
                 {/* Large cards */}
-                <div style={{ display: 'grid', gap: 12, gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', marginBottom: 12 }}>
+                <div className="grid-3" style={{ gap: 12, marginBottom: 12 }}>
                   {items.filter(i => i.large).map((item, i) => (
                     <div key={i} style={{ background: '#1c1d1f', borderRadius: 16, padding: 20 }}>
                       <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{item.name}</h3>
@@ -339,7 +300,7 @@ export default function GoldSpinPage() {
                 </div>
                 
                 {/* Small cards */}
-                <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(2, 1fr)' }}>
+                <div className="grid-2 keep-2" style={{ gap: 10 }}>
                   {items.filter(i => !i.large).map((item, i) => (
                     <div key={i} style={{ background: '#1c1d1f', borderRadius: 12, padding: 14 }}>
                       <h3 style={{ fontSize: 14, fontWeight: 600, marginBottom: 6 }}>{item.name}</h3>
@@ -351,8 +312,8 @@ export default function GoldSpinPage() {
 
               {/* Groza */}
               <section id="groza" style={{ marginBottom: 48 }}>
-                <h2 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 700, marginBottom: 16 }}>The Groza skin, and why it matters</h2>
-                <div style={{ display: 'grid', gap: 12, gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', marginBottom: 16 }}>
+                <h2 className="h2">The Groza skin, and why it matters</h2>
+                <div className="grid-2" style={{ gap: 12, marginBottom: 16 }}>
                   <div style={{ background: '#1c1d1f', borderRadius: 16, padding: 20 }}>
                     <h3 style={{ fontSize: 15, fontWeight: 600, marginBottom: 10, color: '#c2f800' }}>The skin</h3>
                     <p style={{ color: '#9a9b9e', fontSize: 14 }}>
@@ -366,7 +327,7 @@ export default function GoldSpinPage() {
                     </p>
                   </div>
                 </div>
-                <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(4, 1fr)', marginBottom: 16 }}>
+                <div className="grid-4" style={{ gap: 8, marginBottom: 16 }}>
                   {[
                     ['Ammo', '7.62mm'],
                     ['Mag', '30/40'],
@@ -388,11 +349,11 @@ export default function GoldSpinPage() {
 
               {/* How it works */}
               <section id="how-it-works" style={{ marginBottom: 48 }}>
-                <h2 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 700, marginBottom: 16 }}>How a Gold Spin works</h2>
+                <h2 className="h2">How a Gold Spin works</h2>
                 <p style={{ maxWidth: 720, marginBottom: 20 }}>
                   A Gold Spin is a premium lucky spin that runs for a limited time. You spend UC to draw, and each draw gives a random reward.
                 </p>
-                <div style={{ display: 'grid', gap: 10, gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', marginBottom: 16 }}>
+                <div className="grid-2" style={{ gap: 10, marginBottom: 16 }}>
                   {[
                     'Open the event in BGMI while it is live.',
                     'Check the prize pool, draw cost and rules on the event page.',
@@ -424,8 +385,8 @@ export default function GoldSpinPage() {
 
               {/* UC Plan */}
               <section id="uc-plan" style={{ marginBottom: 48 }}>
-                <h2 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 700, marginBottom: 16 }}>How to plan your UC</h2>
-                <div style={{ display: 'grid', gap: 10, gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', marginBottom: 20 }}>
+                <h2 className="h2">How to plan your UC</h2>
+                <div className="grid-3" style={{ gap: 10, marginBottom: 20 }}>
                   {[
                     { title: 'Know the cost', text: "BGMI's pre-order screen listed 10 draws at a regular price of 540 UC. Check the event page for the current price before you top up." },
                     { title: 'Set a limit', text: 'Decide how much UC you are happy to spend without getting the main set. Stop when you reach it.' },
@@ -445,11 +406,11 @@ export default function GoldSpinPage() {
 
               {/* Compare */}
               <section id="compare" style={{ marginBottom: 48 }}>
-                <h2 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 700, marginBottom: 16 }}>Cryoveil Witch vs Greatwolf Fenrir</h2>
+                <h2 className="h2">Cryoveil Witch vs Greatwolf Fenrir</h2>
                 <p style={{ color: '#9a9b9e', maxWidth: 720, marginBottom: 20 }}>
                   Both are Ultimate Sets from the BGMI 4.7 season. Which one suits you?
                 </p>
-                <div style={{ background: '#1c1d1f', borderRadius: 12, padding: 16, overflowX: 'auto' }}>
+                <div className="table-wrap" style={{ background: '#1c1d1f', borderRadius: 12, padding: 16 }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 400 }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #27282b' }}>
@@ -479,7 +440,7 @@ export default function GoldSpinPage() {
 
               {/* Timeline */}
               <section style={{ marginBottom: 48 }}>
-                <h2 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 700, marginBottom: 16 }}>Recent BGMI Gold Spins</h2>
+                <h2 className="h2">Recent BGMI Gold Spins</h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                   {timeline.map((t, i) => (
                     <div
@@ -506,7 +467,7 @@ export default function GoldSpinPage() {
 
               {/* FAQs */}
               <section id="faqs" style={{ marginBottom: 48 }}>
-                <h2 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 700, marginBottom: 16 }}>FAQs</h2>
+                <h2 className="h2">FAQs</h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {faqs.map((faq, i) => (
                     <div key={i} style={{ background: '#1c1d1f', borderRadius: 12, overflow: 'hidden' }}>
@@ -543,10 +504,10 @@ export default function GoldSpinPage() {
               {/* More from BGMI */}
               <section>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 12 }}>
-                  <h2 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 700, marginBottom: 0 }}>More from BGMI this winter</h2>
+                  <h2 className="h2" style={{ marginBottom: 0 }}>More from BGMI this winter</h2>
                   <a href="https://bgmi-events.apps.grok.bot/" style={{ color: '#c2f800', fontSize: 14 }}>View News and Events →</a>
                 </div>
-                <div style={{ display: 'grid', gap: 12, gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)' }}>
+                <div className="grid-3" style={{ gap: 12 }}>
                   {[
                     { name: 'Samay Raina in BGMI', href: 'https://bgmi-events.apps.grok.bot/#samay-raina' },
                     { name: 'Godzilla returns', href: 'https://bgmi-events.apps.grok.bot/#godzilla' },
@@ -562,8 +523,7 @@ export default function GoldSpinPage() {
             </div>
 
             {/* Right Column - Side Panel (Desktop only) */}
-            {!isMobile && (
-              <aside style={{ position: 'sticky', top: 100, height: 'fit-content' }}>
+            <aside className="side-panel desktop-only">
                 <div style={{ background: '#1c1d1f', borderRadius: 16, padding: 20 }}>
                   <p style={{ fontSize: 11, color: '#9a9b9e', marginBottom: 16, textTransform: 'uppercase', letterSpacing: 0.5 }}>
                     Cryoveil Witch Gold Spin
@@ -614,26 +574,13 @@ export default function GoldSpinPage() {
                   </a>
                 </div>
               </aside>
-            )}
           </div>
         </main>
 
         {/* Mobile Bottom Bar */}
-        {isMobile && scrolledPastBanner && (
-          <div 
-            style={{
-              position: 'fixed',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              background: '#1c1d1f',
-              borderTop: '1px solid #27282b',
-              padding: '12px 16px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              zIndex: 1000,
-            }}
+        <div
+            className={`mobile-bar${scrolledPastBanner ? ' visible' : ''}`}
+            aria-hidden={!scrolledPastBanner}
           >
             <div>
               {status === 'upcoming' && (
@@ -655,7 +602,6 @@ export default function GoldSpinPage() {
               </a>
             )}
           </div>
-        )}
       </div>
     </>
   )
