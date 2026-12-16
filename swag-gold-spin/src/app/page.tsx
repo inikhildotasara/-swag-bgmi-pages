@@ -1,388 +1,468 @@
 'use client'
 
-const ucPacks = [
-  { uc: 12, bonus: 1, price: 15 },
-  { uc: 24, bonus: 2, price: 30 },
-  { uc: 60, bonus: 6, price: 75 },
-  { uc: 300, bonus: 60, price: 380 },
-  { uc: 600, bonus: 120, price: 750 },
-  { uc: 1500, bonus: 450, price: 1900 },
-  { uc: 3000, bonus: 1050, price: 3800 },
-  { uc: 6000, bonus: 2400, price: 7500 },
-  { uc: 13040, bonus: 5140, price: 16300 },
-]
+import { useState, useEffect } from 'react'
+
+const EVENT_START = new Date('2026-12-18T00:00:00Z') // 5:30 AM IST = midnight UTC
+const EVENT_END = new Date('2027-01-26T23:59:59Z')
+
+function useEventStatus() {
+  const [status, setStatus] = useState<'upcoming' | 'live' | 'ended'>('upcoming')
+  const [countdown, setCountdown] = useState('')
+
+  useEffect(() => {
+    const updateStatus = () => {
+      const now = new Date()
+      if (now < EVENT_START) {
+        setStatus('upcoming')
+        const diff = EVENT_START.getTime() - now.getTime()
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24))
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
+        setCountdown(`${days}d ${hours}h ${mins}m`)
+      } else if (now <= EVENT_END) {
+        setStatus('live')
+        setCountdown('')
+      } else {
+        setStatus('ended')
+        setCountdown('')
+      }
+    }
+    updateStatus()
+    const interval = setInterval(updateStatus, 60000)
+    return () => clearInterval(interval)
+  }, [])
+
+  return { status, countdown }
+}
 
 const items = [
-  'Cryoveil Witch Set',
-  'Cryoveil Witch Cover',
-  'Cryoveil Witch - Groza (Lv. 1)',
-  'Rimeflow Squid Glider',
-  'Cryoveil Witch Backpack',
-  'Cryoveil Witch Grenade',
-  'Cryoveil Witch Molotov Cocktail',
+  { name: 'Cryoveil Witch Set', desc: 'The full outfit and the main prize.', large: true },
+  { name: 'Cryoveil Witch - Groza (Lv. 1)', desc: 'The matching weapon skin. It starts at Level 1 and can be upgraded.', large: true },
+  { name: 'Rimeflow Squid Glider', desc: 'A glider skin for your drop into the match.', large: true },
+  { name: 'Cryoveil Witch Cover', desc: 'The headpiece that goes with the set.', large: false },
+  { name: 'Cryoveil Witch Backpack', desc: 'A backpack skin that completes the look.', large: false },
+  { name: 'Cryoveil Witch Grenade', desc: 'A matching grenade skin.', large: false },
+  { name: 'Cryoveil Witch Molotov Cocktail', desc: 'A matching Molotov skin.', large: false },
+]
+
+const timeline = [
+  { month: 'May 2026', name: 'Spartan' },
+  { month: 'June 2026', name: 'Aberrant Aphrodite', note: 'with an M16A4 skin' },
+  { month: 'July 2026', name: 'Naruto' },
+  { month: 'August 2026', name: 'Phantasia Siren' },
+  { month: 'September 2026', name: 'Platinum Soulmeister, Cosmic Inquisitor and Spectral Swan' },
+  { month: 'October 2026', name: 'Sanguine Sonata and Crimson Nemesis' },
+  { month: 'November 2026', name: 'Greatwolf Fenrir', note: 'with an S12K skin' },
+  { month: 'December 2026', name: 'Cryoveil Witch', note: 'with a Groza skin', highlight: true },
 ]
 
 const faqs = [
-  {
-    q: 'What is BGMI Gold Spin?',
-    a: 'BGMI Gold Spin is a limited-time lucky spin event where you can win exclusive items like skins, outfits, and weapon upgrades by spending UC.',
-  },
-  {
-    q: 'How do I top up UC for Gold Spin?',
-    a: 'Enter your BGMI User ID on Swag, choose a UC pack, pay, and UC is credited to your account. No BGMI password or OTP needed.',
-  },
-  {
-    q: 'When does the Cryoveil Witch Gold Spin start?',
-    a: 'The Cryoveil Witch Gold Spin event starts on 18 December 2026 in BGMI version 4.7.',
-  },
-  {
-    q: 'Kya Swag se UC lene mein password dena padta hai?',
-    a: 'Nahi, sirf apna BGMI User ID dena hota hai. Password ya OTP ki zaroorat nahi hai.',
-  },
-  {
-    q: 'What items can I get in the Cryoveil Witch Gold Spin?',
-    a: 'You can get the Cryoveil Witch Set, Cryoveil Witch Cover, upgradable Groza skin, Rimeflow Squid Glider, Backpack, Grenade, and Molotov Cocktail skins.',
-  },
+  { q: 'When does the Cryoveil Witch Gold Spin start in BGMI?', a: 'It starts on 18 December 2026 at 5:30 AM IST.' },
+  { q: 'When does it end?', a: 'It ends on 26 January 2027.' },
+  { q: 'Cryoveil Witch Gold Spin kab aayega?', a: 'Yeh Gold Spin BGMI mein 18 December 2026 se 26 January 2027 tak hai.' },
+  { q: 'What is the main reward?', a: 'The Cryoveil Witch Set, along with an upgradable Groza skin.' },
+  { q: 'How much UC does it cost?', a: 'The cost per draw is shown on the event page in BGMI.' },
+  { q: 'Does the Cryoveil Witch Set make you stronger?', a: 'No. It is cosmetic only.' },
+  { q: 'Where can I find the Groza in a match?', a: 'Look for it in airdrops.' },
+]
+
+const sections = [
+  { id: 'set', label: 'The set' },
+  { id: 'items', label: 'Items' },
+  { id: 'groza', label: 'Groza' },
+  { id: 'how-it-works', label: 'How it works' },
+  { id: 'uc-plan', label: 'UC plan' },
+  { id: 'compare', label: 'Compare' },
+  { id: 'faqs', label: 'FAQs' },
 ]
 
 export default function GoldSpinPage() {
+  const { status, countdown } = useEventStatus()
+  const [openFaq, setOpenFaq] = useState(0)
+
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
-    <div style={{ minHeight: '100vh' }}>
+    <div className="page">
+      <style jsx global>{`
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body { background: #141314; color: #f6f6f7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 16px; line-height: 1.6; }
+        a { color: inherit; text-decoration: none; }
+        .page { min-height: 100vh; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .text-col { max-width: 720px; }
+        .card { background: #1c1d1f; border-radius: 16px; }
+        .lime-btn { background: #c2f800; color: #141314; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; display: inline-block; border: none; cursor: pointer; }
+        .lime-btn:hover { background: #d4ff33; }
+        .ghost-btn { background: #27282b; color: #f6f6f7; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; display: inline-block; border: 1px solid #3a3b3e; }
+        .ghost-btn:hover { background: #2f3033; }
+        .text-link { color: #c2f800; }
+        .text-link:hover { text-decoration: underline; }
+        .text-muted { color: #9a9b9e; }
+        h2 { font-size: 24px; font-weight: 700; margin-bottom: 20px; }
+        @media (max-width: 768px) {
+          body { font-size: 16px; }
+          h2 { font-size: 20px; }
+          .container { padding: 0 16px; }
+        }
+      `}</style>
+
       {/* Header */}
-      <header style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        padding: '16px 20px',
-        borderBottom: '1px solid var(--border)',
-        maxWidth: '1200px',
-        margin: '0 auto',
-      }}>
-        <a href="https://www.swag.gg" style={{ fontWeight: 700, fontSize: '24px' }}>
-          Swag
-        </a>
-        <a
-          href="https://www.swag.gg"
-          style={{
-            backgroundColor: 'var(--lime)',
-            color: 'var(--lime-text)',
-            padding: '10px 20px',
-            borderRadius: '999px',
-            fontWeight: 600,
-            fontSize: '14px',
-          }}
-        >
-          Get Started
-        </a>
+      <header style={{ borderBottom: '1px solid #27282b' }}>
+        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px' }}>
+          <a href="https://www.swag.gg" style={{ fontWeight: 700, fontSize: '24px' }}>Swag</a>
+          <a href="https://www.swag.gg" className="lime-btn" style={{ padding: '10px 20px', fontSize: '14px' }}>Get Started</a>
+        </div>
       </header>
 
-      {/* Main Content */}
-      <main style={{ maxWidth: '800px', margin: '0 auto', padding: '24px 20px 60px' }}>
+      <main className="container" style={{ paddingTop: '24px', paddingBottom: '60px' }}>
         {/* Breadcrumb */}
-        <nav style={{ marginBottom: '20px' }}>
-          <ol style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '8px',
-            listStyle: 'none',
-            fontSize: '14px',
-            color: 'var(--text-secondary)',
-          }}>
-            <li><a href="https://www.swag.gg" style={{ color: 'var(--text-secondary)' }}>Home</a></li>
-            <li>/</li>
-            <li><a href="https://bgmi-events.apps.grok.bot/" style={{ color: 'var(--text-secondary)' }}>News and Events</a></li>
-            <li>/</li>
-            <li style={{ color: 'var(--text)' }}>Gold Spin</li>
-          </ol>
+        <nav style={{ marginBottom: '20px', fontSize: '14px' }} className="text-muted">
+          <a href="https://www.swag.gg">Home</a>
+          <span style={{ margin: '0 8px' }}>/</span>
+          <a href="https://bgmi-events.apps.grok.bot/">News and Events</a>
+          <span style={{ margin: '0 8px' }}>/</span>
+          <span style={{ color: '#f6f6f7' }}>Cryoveil Witch Gold Spin</span>
         </nav>
 
         {/* H1 */}
-        <h1 style={{
-          fontSize: '28px',
-          fontWeight: 700,
-          lineHeight: 1.3,
-          marginBottom: '8px',
-        }}>
-          BGMI Gold Spin: Cryoveil Witch Set, Date and Items
+        <h1 style={{ fontSize: '32px', fontWeight: 700, lineHeight: 1.3, marginBottom: '8px', maxWidth: '720px' }}>
+          BGMI Cryoveil Witch Gold Spin: Date, Items, Groza Skin and UC Guide
         </h1>
+        <p className="text-muted" style={{ marginBottom: '24px', fontSize: '14px' }}>Updated 18 December 2026</p>
 
-        {/* Updated date */}
-        <p style={{
-          fontSize: '14px',
-          color: 'var(--text-secondary)',
-          marginBottom: '24px',
-        }}>
-          Updated 16 December 2026
-        </p>
+        {/* Status Badge */}
+        <div style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          {status === 'upcoming' && (
+            <>
+              <span style={{ background: '#27282b', padding: '8px 16px', borderRadius: '999px', fontSize: '14px', fontWeight: 600 }}>
+                Starts 18 December
+              </span>
+              <span style={{ background: '#c2f800', color: '#141314', padding: '8px 16px', borderRadius: '999px', fontSize: '14px', fontWeight: 700 }}>
+                {countdown}
+              </span>
+            </>
+          )}
+          {status === 'live' && (
+            <>
+              <span style={{ background: '#c2f800', color: '#141314', padding: '8px 16px', borderRadius: '999px', fontSize: '14px', fontWeight: 600 }}>
+                Live now
+              </span>
+              <span className="text-muted" style={{ fontSize: '14px' }}>Ends 26 January 2027</span>
+            </>
+          )}
+          {status === 'ended' && (
+            <span style={{ background: '#27282b', padding: '8px 16px', borderRadius: '999px', fontSize: '14px', fontWeight: 600 }}>
+              Ended
+            </span>
+          )}
+        </div>
 
         {/* Banner */}
-        <div style={{
-          borderRadius: '24px',
-          overflow: 'hidden',
-          marginBottom: '24px',
-          backgroundColor: '#1a1a2e',
-        }}>
+        <div style={{ borderRadius: '24px', overflow: 'hidden', marginBottom: '24px', background: '#1a1a2e' }}>
           <img
             src="/cryoveil-witch-wide.png"
-            alt="Cryoveil Witch Ultimate Set banner for BGMI Gold Spin event"
+            alt="Cryoveil Witch Ultimate Set banner showing the frost-themed outfit for BGMI Gold Spin event"
             style={{ width: '100%', height: 'auto', display: 'block' }}
-            onError={(e) => {
-              const target = e.target as HTMLImageElement
-              target.style.display = 'none'
-              const fallback = document.createElement('div')
-              fallback.style.cssText = 'padding:60px 20px;text-align:center;color:var(--text-secondary);'
-              fallback.textContent = 'Cryoveil Witch Gold Spin'
-              target.parentNode?.appendChild(fallback)
-            }}
           />
         </div>
 
         {/* Intro */}
-        <p style={{ marginBottom: '24px', color: 'var(--text)' }}>
-          The Cryoveil Witch Gold Spin brings a new Ultimate Set to BGMI with an upgradable Groza weapon skin. 
-          Top up UC from Swag to spin for exclusive rewards.
-        </p>
-
-        {/* Buttons */}
-        <div style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '12px',
-          marginBottom: '32px',
-        }}>
-          <a
-            href="https://www.swag.gg/gift-cards/bgmi"
-            style={{
-              backgroundColor: 'var(--lime)',
-              color: 'var(--lime-text)',
-              padding: '14px 24px',
-              borderRadius: '999px',
-              fontWeight: 600,
-              fontSize: '15px',
-            }}
-          >
-            Buy BGMI UC
-          </a>
-          <a
-            href="https://www.swag.gg/missions"
-            style={{
-              backgroundColor: 'var(--card)',
-              color: 'var(--text)',
-              padding: '14px 24px',
-              borderRadius: '999px',
-              fontWeight: 600,
-              fontSize: '15px',
-              border: '1px solid var(--border)',
-            }}
-          >
-            Win UC on Missions
-          </a>
-        </div>
-
-        {/* Event Details Card */}
-        <div style={{
-          backgroundColor: 'var(--card)',
-          borderRadius: '24px',
-          padding: '24px',
-          marginBottom: '32px',
-        }}>
-          <h2 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '16px' }}>Event Details</h2>
-          <div style={{ display: 'grid', gap: '12px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
-              <span style={{ color: 'var(--text-secondary)' }}>Event</span>
-              <span style={{ fontWeight: 500 }}>Cryoveil Witch Gold Spin</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
-              <span style={{ color: 'var(--text-secondary)' }}>Starts</span>
-              <span style={{ fontWeight: 500 }}>18 December 2026</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
-              <span style={{ color: 'var(--text-secondary)' }}>Game version</span>
-              <span style={{ fontWeight: 500 }}>BGMI 4.7</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: 'var(--text-secondary)' }}>Highlight</span>
-              <span style={{ fontWeight: 500 }}>Upgradable Groza</span>
-            </div>
-          </div>
-        </div>
-
-        {/* What is Gold Spin */}
-        <section style={{ marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '20px', fontWeight: 600, marginBottom: '12px' }}>What is a Gold Spin?</h2>
-          <p style={{ color: 'var(--text-secondary)' }}>
-            Gold Spin is a limited-time lucky spin event in BGMI. You spend UC to spin and win exclusive items 
-            like outfits, weapon skins, and accessories. Each spin gives you a random reward from the prize pool.
+        <div className="text-col" style={{ marginBottom: '24px' }}>
+          <p style={{ fontSize: '18px', lineHeight: 1.7 }}>
+            An ice witch is closing out the year in BGMI. The Cryoveil Witch Gold Spin runs from 18 December 2026 to 26 January 2027, with a frost-themed Ultimate Set and an upgradable Groza skin. Here is what is in it, how Gold Spins work and how to plan your UC.
           </p>
+        </div>
+
+        {/* Intro Buttons */}
+        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '32px' }}>
+          <button onClick={() => scrollTo('items')} className="ghost-btn">See all items</button>
+          {status !== 'ended' && (
+            <a href="https://www.swag.gg/gift-cards/bgmi" className="lime-btn">Get UC ready</a>
+          )}
+        </div>
+
+        {/* Sticky Nav */}
+        <nav style={{ position: 'sticky', top: 0, background: '#141314', zIndex: 100, padding: '12px 0', marginBottom: '32px', borderBottom: '1px solid #27282b' }}>
+          <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px' }}>
+            {sections.map(s => (
+              <button
+                key={s.id}
+                onClick={() => scrollTo(s.id)}
+                style={{ background: '#1c1d1f', border: 'none', color: '#f6f6f7', padding: '8px 16px', borderRadius: '999px', fontSize: '13px', fontWeight: 500, cursor: 'pointer', whiteSpace: 'nowrap' }}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        {/* Quick Facts */}
+        <section style={{ marginBottom: '48px' }}>
+          <div className="card" style={{ padding: '20px', overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px' }}>
+              <tbody>
+                {[
+                  ['Event', 'Cryoveil Witch Gold Spin'],
+                  ['Starts', '18 December 2026, 5:30 AM IST'],
+                  ['Ends', '26 January 2027'],
+                  ['Game version', 'BGMI 4.7'],
+                  ['Theme', 'Frost'],
+                  ['Main outfit', 'Cryoveil Witch Set'],
+                  ['Weapon skin', 'Cryoveil Witch - Groza (Lv. 1), upgradable'],
+                ].map(([label, value], i) => (
+                  <tr key={i} style={{ borderBottom: i < 6 ? '1px solid #27282b' : 'none' }}>
+                    <td style={{ padding: '12px 16px', color: '#9a9b9e', width: '140px' }}>{label}</td>
+                    <td style={{ padding: '12px 16px', fontWeight: 500 }}>{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* What is the set */}
+        <section id="set" style={{ marginBottom: '48px' }}>
+          <h2>What is the Cryoveil Witch Set?</h2>
+          <div className="text-col">
+            <p style={{ marginBottom: '20px' }}>
+              Cryoveil Witch is a frost-themed Ultimate Set, and the headline prize of this Gold Spin. It is the second Ultimate Set of the BGMI 4.7 season, after Greatwolf Fenrir. The theme fits the season. BGMI 4.7 is built around winter, with the Arctic Chronicles mode and a frozen version of Erangel called Erangel Subzero.
+            </p>
+          </div>
+          <div className="card" style={{ padding: '20px', borderLeft: '4px solid #c2f800' }}>
+            <p style={{ fontWeight: 600, marginBottom: '8px' }}>Does the set give you any powers?</p>
+            <p className="text-muted">No. The outfit and skins change how you look, not how strong you are. You are spending for style and collection value.</p>
+          </div>
         </section>
 
         {/* Items */}
-        <section style={{ marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '20px', fontWeight: 600, marginBottom: '16px' }}>Items in This Gold Spin</h2>
-          <div style={{
-            backgroundColor: 'var(--card)',
-            borderRadius: '24px',
-            padding: '20px',
-          }}>
-            <ul style={{ listStyle: 'none', display: 'grid', gap: '12px' }}>
-              {items.map((item, i) => (
-                <li key={i} style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  padding: '12px 16px',
-                  backgroundColor: 'var(--card-inner)',
-                  borderRadius: '12px',
-                }}>
-                  <span style={{
-                    width: '8px',
-                    height: '8px',
-                    backgroundColor: 'var(--lime)',
-                    borderRadius: '50%',
-                    flexShrink: 0,
-                  }} />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* UC Packs */}
-        <section style={{ marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '20px', fontWeight: 600, marginBottom: '16px' }}>UC Packs and Prices</h2>
-          <div style={{
-            backgroundColor: 'var(--card)',
-            borderRadius: '24px',
-            padding: '20px',
-          }}>
-            <div style={{ display: 'grid', gap: '8px' }}>
-              {ucPacks.map((pack, i) => (
-                <div key={i} style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '14px 16px',
-                  backgroundColor: 'var(--card-inner)',
-                  borderRadius: '12px',
-                }}>
-                  <span>
-                    {pack.uc.toLocaleString()} + {pack.bonus.toLocaleString()} bonus UC
-                  </span>
-                  <span style={{ fontWeight: 600, color: 'var(--lime)' }}>
-                    ₹{pack.price.toLocaleString()}
-                  </span>
-                </div>
-              ))}
-            </div>
-            <p style={{
-              marginTop: '16px',
-              fontSize: '13px',
-              color: 'var(--text-secondary)',
-            }}>
-              Prices as of 16 December 2026. Checkout shows the current price.
-            </p>
-          </div>
-        </section>
-
-        {/* How to Top Up */}
-        <section style={{ marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '20px', fontWeight: 600, marginBottom: '12px' }}>How to Top Up UC</h2>
-          <div style={{
-            backgroundColor: 'var(--card)',
-            borderRadius: '24px',
-            padding: '24px',
-          }}>
-            <ol style={{ listStyle: 'none', display: 'grid', gap: '16px', counterReset: 'step' }}>
-              {[
-                'Enter your BGMI User ID on Swag',
-                'Choose a UC pack',
-                'Complete the payment',
-                'UC is credited to your account',
-              ].map((step, i) => (
-                <li key={i} style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                  <span style={{
-                    width: '28px',
-                    height: '28px',
-                    backgroundColor: 'var(--card-inner)',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '14px',
-                    fontWeight: 600,
-                    flexShrink: 0,
-                  }}>
-                    {i + 1}
-                  </span>
-                  <span style={{ paddingTop: '3px' }}>{step}</span>
-                </li>
-              ))}
-            </ol>
-            <p style={{
-              marginTop: '16px',
-              fontSize: '14px',
-              color: 'var(--text-secondary)',
-            }}>
-              No BGMI password or OTP needed.
-            </p>
-          </div>
-        </section>
-
-        {/* FAQs */}
-        <section style={{ marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '20px', fontWeight: 600, marginBottom: '16px' }}>FAQs</h2>
-          <div style={{ display: 'grid', gap: '12px' }}>
-            {faqs.map((faq, i) => (
-              <details key={i} style={{
-                backgroundColor: 'var(--card)',
-                borderRadius: '16px',
-                padding: '20px',
-              }}>
-                <summary style={{
-                  fontWeight: 500,
-                  cursor: 'pointer',
-                  listStyle: 'none',
-                }}>
-                  {faq.q}
-                </summary>
-                <p style={{
-                  marginTop: '12px',
-                  color: 'var(--text-secondary)',
-                  fontSize: '15px',
-                }}>
-                  {faq.a}
-                </p>
-              </details>
+        <section id="items" style={{ marginBottom: '48px' }}>
+          <h2>Every item in the Cryoveil Witch Gold Spin</h2>
+          <div style={{ display: 'grid', gap: '16px', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+            {items.map((item, i) => (
+              <div
+                key={i}
+                className="card"
+                style={{
+                  padding: item.large ? '24px' : '20px',
+                  gridColumn: item.large && i < 3 ? 'span 1' : undefined,
+                }}
+              >
+                <h3 style={{ fontSize: item.large ? '18px' : '16px', fontWeight: 600, marginBottom: '8px' }}>{item.name}</h3>
+                <p className="text-muted" style={{ fontSize: '14px' }}>{item.desc}</p>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* News and Events Link */}
-        <div style={{
-          backgroundColor: 'var(--card)',
-          borderRadius: '24px',
-          padding: '24px',
-          textAlign: 'center',
-        }}>
-          <p style={{ marginBottom: '16px', color: 'var(--text-secondary)' }}>
-            See more gaming news and events on Swag
+        {/* Groza */}
+        <section id="groza" style={{ marginBottom: '48px' }}>
+          <h2>The Groza skin, and why it matters</h2>
+          <div style={{ display: 'grid', gap: '20px', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', marginBottom: '20px' }}>
+            <div className="card" style={{ padding: '24px' }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '12px', color: '#c2f800' }}>The skin</h3>
+              <p className="text-muted" style={{ fontSize: '15px' }}>
+                The Cryoveil Witch - Groza starts at Level 1 and can be upgraded in the game. It is the second upgradable Groza skin of the 4.7 season. The first is the Burning Godzilla - Groza from the Godzilla collaboration.
+              </p>
+            </div>
+            <div className="card" style={{ padding: '24px' }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '12px', color: '#c2f800' }}>The gun</h3>
+              <p className="text-muted" style={{ fontSize: '15px' }}>
+                The Groza is a powerful assault rifle that works best in close fights. It comes from airdrops, so you will use this skin in fewer matches than an M416 or AKM skin. Think about that before you spend.
+              </p>
+            </div>
+          </div>
+          <div style={{ display: 'grid', gap: '12px', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', marginBottom: '20px' }}>
+            {[
+              ['Ammo', '7.62mm'],
+              ['Magazine', '30, or 40 extended'],
+              ['Found in', 'Airdrops'],
+              ['Best range', 'Close'],
+            ].map(([label, value], i) => (
+              <div key={i} className="card" style={{ padding: '16px', textAlign: 'center' }}>
+                <p className="text-muted" style={{ fontSize: '12px', marginBottom: '4px' }}>{label}</p>
+                <p style={{ fontWeight: 600, fontSize: '14px' }}>{value}</p>
+              </div>
+            ))}
+          </div>
+          <div className="card" style={{ padding: '16px', background: '#1f2022', borderLeft: '4px solid #c2f800' }}>
+            <p style={{ fontSize: '14px' }}>
+              <strong>Tip:</strong> Best attachments: Suppressor and Extended Quickdraw Magazine. The Groza does not take a grip.
+            </p>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="how-it-works" style={{ marginBottom: '48px' }}>
+          <h2>How a Gold Spin works</h2>
+          <p className="text-col" style={{ marginBottom: '24px' }}>
+            A Gold Spin is a premium lucky spin that runs for a limited time. You spend UC to draw, and each draw gives a random reward.
           </p>
-          <a
-            href="https://bgmi-events.apps.grok.bot/"
-            style={{
-              display: 'inline-block',
-              backgroundColor: 'var(--card-inner)',
-              color: 'var(--text)',
-              padding: '12px 24px',
-              borderRadius: '999px',
-              fontWeight: 600,
-              fontSize: '15px',
-              border: '1px solid var(--border)',
-            }}
-          >
-            View News and Events
-          </a>
+          <div style={{ display: 'grid', gap: '16px', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', marginBottom: '20px' }}>
+            {[
+              'Open the event in BGMI while it is live.',
+              'Check the prize pool, draw cost and rules on the event page.',
+              'Use UC to draw.',
+              'Claim your rewards and equip them from your inventory.',
+            ].map((step, i) => (
+              <div key={i} className="card" style={{ padding: '20px', display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
+                <span style={{ background: '#c2f800', color: '#141314', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, flexShrink: 0 }}>
+                  {i + 1}
+                </span>
+                <p style={{ fontSize: '15px' }}>{step}</p>
+              </div>
+            ))}
+          </div>
+          <div className="card" style={{ padding: '16px', background: '#1f2022' }}>
+            <p className="text-muted" style={{ fontSize: '14px' }}>
+              <strong style={{ color: '#f6f6f7' }}>Note:</strong> Rewards are based on luck. More draws do not guarantee a specific item unless the rules in the game say so.
+            </p>
+          </div>
+        </section>
+
+        {/* UC Plan */}
+        <section id="uc-plan" style={{ marginBottom: '48px' }}>
+          <h2>How to plan your UC</h2>
+          <div style={{ display: 'grid', gap: '16px', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', marginBottom: '24px' }}>
+            {[
+              { title: 'Check first', text: 'The cost per draw is shown on the event page in BGMI. Look at it before you top up.' },
+              { title: 'Set a limit', text: 'Decide how much UC you are happy to spend without getting the main set. Stop when you reach it.' },
+              { title: 'Top up what you need', text: 'Buy a pack that matches your limit, not the biggest one.' },
+            ].map((card, i) => (
+              <div key={i} className="card" style={{ padding: '24px' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '12px' }}>{card.title}</h3>
+                <p className="text-muted" style={{ fontSize: '15px' }}>{card.text}</p>
+              </div>
+            ))}
+          </div>
+          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <a href="https://www.swag.gg/gift-cards/bgmi" className="lime-btn">Check UC packs on Swag</a>
+            <a href="https://www.swag.gg/missions" className="text-link" style={{ fontSize: '15px' }}>Or play Swag Missions for a chance to win UC</a>
+          </div>
+        </section>
+
+        {/* Compare */}
+        <section id="compare" style={{ marginBottom: '48px' }}>
+          <h2>Cryoveil Witch vs Greatwolf Fenrir</h2>
+          <p className="text-col text-muted" style={{ marginBottom: '24px' }}>
+            Both are Ultimate Sets from the BGMI 4.7 season. Which one suits you?
+          </p>
+          <div className="card" style={{ padding: '20px', overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px', minWidth: '500px' }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid #27282b' }}>
+                  <th style={{ padding: '12px 16px', textAlign: 'left', fontWeight: 600 }}></th>
+                  <th style={{ padding: '12px 16px', textAlign: 'left', fontWeight: 600 }}>Cryoveil Witch</th>
+                  <th style={{ padding: '12px 16px', textAlign: 'left', fontWeight: 600 }}>Greatwolf Fenrir</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['Dates', '18 Dec 2026 – 26 Jan 2027', '25 Nov – 31 Dec 2026'],
+                  ['Theme', 'Frost', 'Wolf'],
+                  ['Weapon skin', 'Groza', 'S12K'],
+                  ['Weapon type', 'Assault rifle', 'Shotgun'],
+                  ['Glider', 'Rimeflow Squid Glider', 'Sunmoon Twilight Glider'],
+                  ['Pick it if', 'You like frost looks and assault rifles', 'You like fierce looks and shotguns'],
+                ].map(([label, cw, gf], i) => (
+                  <tr key={i} style={{ borderBottom: i < 5 ? '1px solid #27282b' : 'none' }}>
+                    <td style={{ padding: '12px 16px', color: '#9a9b9e' }}>{label}</td>
+                    <td style={{ padding: '12px 16px' }}>{cw}</td>
+                    <td style={{ padding: '12px 16px' }}>{gf}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Timeline */}
+        <section style={{ marginBottom: '48px' }}>
+          <h2>Recent BGMI Gold Spins</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {timeline.map((t, i) => (
+              <div
+                key={i}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '16px',
+                  padding: '12px 16px',
+                  background: t.highlight ? '#1c1d1f' : 'transparent',
+                  borderRadius: '12px',
+                  borderLeft: t.highlight ? '4px solid #c2f800' : '4px solid #27282b',
+                }}
+              >
+                <span className="text-muted" style={{ fontSize: '13px', width: '100px', flexShrink: 0 }}>{t.month}</span>
+                <span style={{ fontWeight: t.highlight ? 600 : 400 }}>
+                  {t.name}
+                  {t.note && <span className="text-muted" style={{ marginLeft: '8px', fontSize: '14px' }}>{t.note}</span>}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQs */}
+        <section id="faqs" style={{ marginBottom: '48px' }}>
+          <h2>FAQs</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {faqs.map((faq, i) => (
+              <div key={i} className="card" style={{ overflow: 'hidden' }}>
+                <button
+                  onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
+                  style={{
+                    width: '100%',
+                    padding: '20px',
+                    background: 'transparent',
+                    border: 'none',
+                    color: '#f6f6f7',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    fontSize: '15px',
+                    fontWeight: 500,
+                  }}
+                >
+                  {faq.q}
+                  <span style={{ fontSize: '20px', marginLeft: '16px' }}>{openFaq === i ? '−' : '+'}</span>
+                </button>
+                {openFaq === i && (
+                  <div style={{ padding: '0 20px 20px' }}>
+                    <p className="text-muted" style={{ fontSize: '15px' }}>{faq.a}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* More from BGMI */}
+        <section style={{ marginBottom: '32px' }}>
+          <h2>More from BGMI this winter</h2>
+          <div style={{ display: 'grid', gap: '16px', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+            {[
+              { name: 'Samay Raina in BGMI', href: 'https://bgmi-events.apps.grok.bot/#samay-raina' },
+              { name: 'Godzilla returns', href: 'https://bgmi-events.apps.grok.bot/#godzilla' },
+              { name: 'Greatwolf Fenrir Gold Spin', href: 'https://bgmi-events.apps.grok.bot/#greatwolf-fenrir' },
+            ].map((card, i) => (
+              <a key={i} href={card.href} className="card" style={{ padding: '24px', display: 'block' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 600 }}>{card.name}</h3>
+                <span className="text-link" style={{ fontSize: '14px', marginTop: '8px', display: 'inline-block' }}>View →</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* Footer CTA */}
+        <div className="card" style={{ padding: '32px', textAlign: 'center' }}>
+          <p className="text-muted" style={{ marginBottom: '16px' }}>See more gaming news and events on Swag</p>
+          <a href="https://bgmi-events.apps.grok.bot/" className="ghost-btn">View News and Events</a>
         </div>
       </main>
     </div>

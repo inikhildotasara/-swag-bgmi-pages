@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'BGMI Gold Spin: Cryoveil Witch Set | Swag',
-  description: 'Get the Cryoveil Witch Ultimate Set in BGMI Gold Spin starting 18 December 2026. Buy UC from Swag, official BGMI UC partner.',
+  title: 'BGMI Cryoveil Witch Gold Spin: Date, Items, Groza | Swag',
+  description: 'Cryoveil Witch Gold Spin runs from 18 December in BGMI. See every item, the upgradable Groza skin, how the spin works and how to plan your UC.',
   robots: 'noindex',
 }
 
@@ -31,21 +31,38 @@ export default function RootLayout({
                 {
                   "@type": "ListItem",
                   "position": 2,
-                  "name": "BGMI",
-                  "item": "https://www.swag.gg/gift-cards/bgmi"
+                  "name": "News and Events",
+                  "item": "https://bgmi-events.apps.grok.bot/"
                 },
                 {
                   "@type": "ListItem",
                   "position": 3,
-                  "name": "Events",
-                  "item": "https://www.swag.gg/bgmi/events"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 4,
-                  "name": "Gold Spin"
+                  "name": "Cryoveil Witch Gold Spin"
                 }
               ]
+            })
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Article",
+              "headline": "BGMI Cryoveil Witch Gold Spin: Date, Items, Groza Skin and UC Guide",
+              "description": "Cryoveil Witch Gold Spin runs from 18 December in BGMI. See every item, the upgradable Groza skin, how the spin works and how to plan your UC.",
+              "datePublished": "2026-12-18",
+              "dateModified": "2026-12-18",
+              "author": {
+                "@type": "Organization",
+                "name": "Swag",
+                "url": "https://www.swag.gg"
+              },
+              "publisher": {
+                "@type": "Organization",
+                "name": "Swag",
+                "url": "https://www.swag.gg"
+              }
             })
           }}
         />
@@ -58,42 +75,58 @@ export default function RootLayout({
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "What is BGMI Gold Spin?",
+                  "name": "When does the Cryoveil Witch Gold Spin start in BGMI?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "BGMI Gold Spin is a limited-time lucky spin event where you can win exclusive items like skins, outfits, and weapon upgrades by spending UC."
+                    "text": "It starts on 18 December 2026 at 5:30 AM IST."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "How do I top up UC for Gold Spin?",
+                  "name": "When does it end?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Enter your BGMI User ID on Swag, choose a UC pack, pay, and UC is credited to your account. No BGMI password or OTP needed."
+                    "text": "It ends on 26 January 2027."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "When does the Cryoveil Witch Gold Spin start?",
+                  "name": "Cryoveil Witch Gold Spin kab aayega?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "The Cryoveil Witch Gold Spin event starts on 18 December 2026 in BGMI version 4.7."
+                    "text": "Yeh Gold Spin BGMI mein 18 December 2026 se 26 January 2027 tak hai."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Kya Swag se UC lene mein password dena padta hai?",
+                  "name": "What is the main reward?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Nahi, sirf apna BGMI User ID dena hota hai. Password ya OTP ki zaroorat nahi hai."
+                    "text": "The Cryoveil Witch Set, along with an upgradable Groza skin."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "What items can I get in the Cryoveil Witch Gold Spin?",
+                  "name": "How much UC does it cost?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "You can get the Cryoveil Witch Set, Cryoveil Witch Cover, upgradable Groza skin, Rimeflow Squid Glider, Backpack, Grenade, and Molotov Cocktail skins."
+                    "text": "The cost per draw is shown on the event page in BGMI."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Does the Cryoveil Witch Set make you stronger?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. It is cosmetic only."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Where can I find the Groza in a match?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Look for it in airdrops."
                   }
                 }
               ]
