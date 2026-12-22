@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'BGMI UC UP Event: Next Date, How It Works, Bonus UC | Swag',
-  description: 'The next BGMI UC UP runs from 25 December to 11 January. See how UC UP works, what past events gave and what to spend UC on this season.',
+  title: 'BGMI UC UP Event: 25 December Date, What to Spend On | Swag',
+  description: 'BGMI UC UP runs from 25 December to 11 January. See how it works, every spin that ends during it, the items worth your UC and how to plan your top-up.',
   robots: { index: false, follow: false },
 }
 
