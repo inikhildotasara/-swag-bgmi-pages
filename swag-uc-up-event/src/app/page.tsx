@@ -16,7 +16,7 @@ export default async function Page({ searchParams }: PageProps) {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: 'BGMI UC UP Event: 25 December Date, How It Works and What to Spend On',
-      description: 'BGMI UC UP runs from 25 December to 11 January. See how it works, every spin that ends during it, the items worth your UC and how to plan your top-up.',
+      description: 'BGMI UC UP runs from 25 December to 11 January. See how it works, the spin deadlines around it, the items worth your UC and how to plan your top-up.',
       datePublished: '2026-12-22',
       dateModified: '2026-12-22',
       mainEntityOfPage: CANONICAL_URL,

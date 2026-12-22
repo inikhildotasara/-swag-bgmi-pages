@@ -284,7 +284,7 @@ export default function UcUpPage({ initialNow }: { initialNow: number }) {
 
           <section id="deadlines" className="section text-col">
             <h2 className="h2">Deadlines during UC UP</h2>
-            <p className="body">Six events end before UC UP does. If you want something from them, spin before the date below.</p>
+            <p className="body">Greatwolf Fenrir ends during UC UP, on 31 December. IVE, Bentley, Godzilla and Samay Raina end within a week after UC UP. If you want something from them, spin before the date below.</p>
             <ol className="timeline">
               {timeline.map(t => (
                 <li key={t.title} className={`tl-row${t.ended ? ' is-ended' : ''}`}>

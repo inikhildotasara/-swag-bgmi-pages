@@ -151,7 +151,7 @@ export const ucPacks = [
   { name: '13,040 UC + 5,140 bonus UC', price: '₹16,300', perUc: '₹0.90' },
 ]
 
-const INTRO_REST = 'While it is live, BGMI gives you bonus UC on top of what you buy. It lands in the busiest stretch of the 4.7 season: two Ultimate Sets, the Samay Raina collab, an X-Suit and four other spins are all live, and six of them end before UC UP does. Here is how UC UP works, which deadlines to watch and how to plan your UC.'
+const INTRO_REST = 'While it is live, BGMI gives you bonus UC on top of what you buy. It lands in the busiest stretch of the 4.7 season: two Ultimate Sets, the Samay Raina collab, an X-Suit and four other spins are all live. One of them ends during UC UP, and four more end within a week after it. Here is how UC UP works, which deadlines to watch and how to plan your UC.'
 
 export function introFor(status: Status): string {
   const first =

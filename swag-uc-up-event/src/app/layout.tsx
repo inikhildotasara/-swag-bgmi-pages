@@ -3,7 +3,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'BGMI UC UP Event: 25 December Date, What to Spend On | Swag',
-  description: 'BGMI UC UP runs from 25 December to 11 January. See how it works, every spin that ends during it, the items worth your UC and how to plan your top-up.',
+  description: 'BGMI UC UP runs from 25 December to 11 January. See how it works, the spin deadlines around it, the items worth your UC and how to plan your top-up.',
   robots: { index: false, follow: false },
 }
 
